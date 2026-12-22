@@ -1,5 +1,8 @@
 //! Deskling's desktop shell. It does only what the web page cannot:
-//! size and move the transparent window, the tray icon, a global shortcut, and a one-second heartbeat.
+//! size and move the transparent window, the tray icon, a global shortcut, a one-second heartbeat,
+//! and noticing when to be quiet (see quiet.rs).
+
+mod quiet;
 
 use std::{sync::Mutex, thread, time::Duration};
 use tauri::{
@@ -232,9 +235,16 @@ pub fn run() {
             // One event a second drives the timer and reminders. The page keeps no
             // timers of its own, so an idle Deskling uses close to zero CPU.
             let handle = app.handle().clone();
-            thread::spawn(move || loop {
-                thread::sleep(Duration::from_secs(1));
-                let _ = handle.emit("tick", ());
+            thread::spawn(move || {
+                let (mut quiet, mut flags, mut n) = (quiet::Quiet::default(), 0u8, 0u32);
+                loop {
+                    thread::sleep(Duration::from_secs(1));
+                    if n % 3 == 0 {
+                        flags = quiet.flags(&handle);
+                    }
+                    n = n.wrapping_add(1);
+                    let _ = handle.emit("tick", flags);
+                }
             });
             Ok(())
         })

@@ -768,14 +768,17 @@ dependencies = [
 
 [[package]]
 name = "deskling"
-version = "0.4.0"
+version = "0.5.0"
 dependencies = [
+ "objc2",
  "tauri",
  "tauri-build",
  "tauri-plugin-autostart",
  "tauri-plugin-global-shortcut",
  "tauri-plugin-opener",
  "tauri-plugin-single-instance",
+ "winreg",
+ "x11rb",
 ]
 
 [[package]]

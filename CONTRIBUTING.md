@@ -15,6 +15,10 @@ Characters live in `src/characters.js` in the `CHARS` list. You describe a figur
 
 Open `src/index.html` in a browser, go to Buddy, and check your character in Pixel, Soft and Neon.
 
+## Add a pattern, ear or tail to the pet maker
+
+`src/pets.js` turns a short description into a character. Add your option to `OPTIONS`, then draw it in `build()`. Use `C(path, colour)` for markings: it keeps them inside the body outline. Check it on a very dark and a very light coat, in all three looks.
+
 ## Ground rules
 
 - Keep it light: no frameworks, no build step, no image assets, no network calls.

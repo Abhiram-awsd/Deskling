@@ -17,7 +17,7 @@
       quit: () => inv('quit'),
       open: (url) => inv('plugin:opener|open_url', { url }),
       version: () => T.app.getVersion().catch(() => null),
-      onTick: (cb) => T.event.listen('tick', cb),
+      onTick: (cb) => T.event.listen('tick', (e) => cb(e.payload || 0)), // payload: 1 = full-screen app, 2 = on a call
       onTray: (cb) => T.event.listen('tray', (e) => cb(e.payload)),
       autostart: {
         get: () => inv('plugin:autostart|is_enabled'),
@@ -38,7 +38,7 @@
       },
       open: (url) => { window.open(url, '_blank', 'noopener'); return Promise.resolve(); },
       version: () => Promise.resolve(null),
-      onTick: (cb) => setInterval(cb, 1000), onTray: () => {},
+      onTick: (cb) => setInterval(() => cb(0), 1000), onTray: () => {},
       autostart: { get: nop, set: nop },
     };
   }

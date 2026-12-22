@@ -10,13 +10,17 @@ A tiny figurine that lives on your desktop and keeps you on track. Windows, macO
 
 ## What it does
 
+- **Hatch your own pet** – everyone starts with an egg. Choose a cat or dog, then match its colours, pattern, ears, tail and fur to yours. Add a photo and Deskling reads the fur colours from it, on your computer; the photo is never saved or uploaded.
+- **It works beside you** – it types on a tiny laptop or reads a book while you focus, and has a warm drink on breaks.
+- **Three personalities** – calm, cheeky or coach. The same reminder sounds different from each.
+- **Quiet mode** – hides during full-screen apps and stays silent while your microphone is in use. Anything that comes up waits. (Call detection: Windows and macOS. Full-screen detection on Linux needs X11.)
 - **Focus timer** – Pomodoro sessions with short and long breaks. The countdown sits under the buddy.
 - **Tasks** – a short list for today, plus "the one thing" that would make the day a win.
 - **Reminders** – "remind me in 40 min", or pick a date and time on the built-in calendar. Once, every day, or weekdays.
 - **Quick add** – press Ctrl + Alt + Space anywhere and type `buy milk` (a task) or `call mom in 40 min` (a reminder).
 - **Wellbeing nudges** – water, stretch, eye rest, posture. They wait until your focus session ends.
 - **Days** – streak, focus minutes for the last 7 days, this week against last week, and a Sunday report you can copy.
-- **5 buddies × 3 looks** – Bolt the robot, Nova the astronaut, Miso the cat, Biscuit the dog and Max the teddy, each in pixel, soft or neon.
+- **5 ready-made buddies × 3 looks** – Bolt the robot, Nova the astronaut, Miso the cat, Biscuit the dog and Max the teddy, each in pixel, soft or neon.
 - **13 expressions** – they blink, wink, yawn, get dizzy, get starry-eyed when you finish a task, and look sad if you quit a session.
 - **3 ways to live on screen** – sits where you drag it, roams the bottom of the screen (walking, running, or hovering on jets if it is a robot), or hides in the tray and pops out only for reminders.
 - **Update check** – tells you when a newer release is out and opens the download page.
@@ -66,6 +70,7 @@ Bump the version in `package.json`, `src-tauri/tauri.conf.json` and `src-tauri/C
 
 ```
 src/characters.js   the figurines and the three renderers
+src/pets.js         the pet maker, photo colour reading, the egg and desk props
 src/app.js          timer, tasks, reminders, stats, panel
 src/shell.js        bridge to the desktop shell (no-ops in a browser)
 src/style.css       all styling
